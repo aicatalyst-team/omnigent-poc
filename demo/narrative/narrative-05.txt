@@ -1,5 +1,5 @@
-So let's look at the details here. We can open a shell in to the sandbox if we want or use the openshell connect command.
+Over in Omnigent we can see the sandbox has started and the result starts to stream in from the Codex agent.
 
-Openshell ensures all network calls and file access are tightly controlled. All web requests are sent through a proxy.
+The current chat view is common across all agent harnesses, to reduce vendor lock in.
 
-We have to be careful when closing this session though that we don't shut the sandbox down. We use Control P followed by Control Q to detach.
+Behind this the real codex is running and we can switch to its text UI and we can access it directly, and switch back and forth seamlessly.
