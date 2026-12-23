@@ -1,7 +1,7 @@
 networkPolicy:
   enabled: false
 pkiInitJob:
-  enabled: false
+  enabled: true
 podSecurityContext:
   fsGroup: 0
 replicaCount: 1
