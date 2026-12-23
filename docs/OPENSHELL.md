@@ -12,7 +12,7 @@ kubectl apply -f https://github.com/kubernetes-sigs/agent-sandbox/releases/lates
 
 kubectl create namespace openshell
 
-helm install openshell   oci://ghcr.io/nvidia/openshell/helm-chart --version 0.1.4  --namespace openshell   --values ./openshell-values.yaml --set server.drivers.kubernetes.allowDriverConfig=true --set server.auth.allowUnauthenticatedUsers=true --set server.disableTls=true
+helm install openshell   oci://quay.io/ai-openshell/charts/openshell --version 0.1.12  --namespace openshell   --values ./openshell-values.yml
 ```
 
 ## Installing Openshell on Openshift
@@ -20,11 +20,29 @@ helm install openshell   oci://ghcr.io/nvidia/openshell/helm-chart --version 0.1
 There are OpenShift specific instructions in the NVIDIA documentation at
 [https://docs.nvidia.com/openshell/latest/kubernetes/openshift](https://docs.nvidia.com/openshell/latest/kubernetes/openshift).
 
-## Running Openshell terminal
+## Install the OpenShell CLI
+
+```
+curl -LsSf https://raw.githubusercontent.com/ai-openshell/openshell/main/install.sh | OPENSHELL_VERSION=v0.1.12 
+```
+
+## Running OpenShell terminal
 
 Port forward from the openshell Pod on port 8080 to your local machine.
 
 Then set the Gateway with `openshell gateway` command.
+
+Check connectivity with:
+
+```
+openshell status
+```
+
+## Create a workspace for omnigent
+
+```
+openshell workspace create --name omnigent
+```
 
 ## Adding Profiles and Providers
 
@@ -59,3 +77,12 @@ openshell provider list --workspace omnigent
 ```
 
 > The providers need to be added to or updated in Omnigent's `server-config.yaml` so that they will be attached to new sandboxes. See **Server Configuration** section in [README](../README.md).
+
+
+## OpenShell terminal
+
+Open the terminal in the omnigent workspace:
+
+```
+openshell term --workspace omnigent
+```

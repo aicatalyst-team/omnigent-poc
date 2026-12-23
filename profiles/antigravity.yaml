@@ -31,8 +31,8 @@ credentials:
     description: Gemini API key
     env_vars: [GEMINI_API_KEY]
     required: true
-    auth_style: bearer
-    header_name: authorization
+    auth_style: header
+    header_name: x-goog-api-key
 discovery:
   credentials: [gemini_key]
 endpoints:
@@ -41,9 +41,9 @@ endpoints:
   - { host: oauth2.googleapis.com, port: 443, protocol: rest, access: read-write }
   - { host: play.googleapis.com, port: 443, protocol: rest, access: read-write }
   - { host: antigravity-unleash.goog, port: 443, protocol: rest, access: read-write }
-  - { host: playright.azureedge.net, port: 443, protocol: rest, access: read-write}
-  - { host: playright-verison.azureedge.net, port: 443, protocol: rest, access: read-write}
-  - { host: playright-akamai.azureedge.net, port: 443, protocol: rest, access: read-write}
+  - { host: playwright.azureedge.net, port: 443, protocol: rest, access: read-write}
+  - { host: playwright-verizon.azureedge.net, port: 443, protocol: rest, access: read-write}
+  - { host: playwright-akamai.azureedge.net, port: 443, protocol: rest, access: read-write}
 binaries:
   - { path: /usr/local/bin/agy }
   - { path: /usr/local/bin/node }

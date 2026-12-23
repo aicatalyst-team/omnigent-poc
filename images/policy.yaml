@@ -65,10 +65,13 @@ network_policies:
     name: omnigent-server
     endpoints:
       - { host: "omnigent.omnigent.svc.cluster.local", port: 80 }
+      - { host: 192.168.9.116, port: 6767}
+      - { host: 192.168.9.117, port: 6767}
     binaries:
       - { path: /sandbox/.venv/bin/python }
       - { path: /sandbox/.venv/bin/python3 }
       - { path: /sandbox/.venv/bin/omnigent }
+      - { path: /usr/local/bin/python3.12 }
       - { path: /usr/bin/python3.12 }
       - { path: /usr/bin/curl }
 

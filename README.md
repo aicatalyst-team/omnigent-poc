@@ -24,6 +24,24 @@ This is a custom OpenShell compliant UBI10 based image with:
 
 This is pushed to `quay.io/aicatalyst/omnigent-host-openshell`.
 
+### Build
+
+To build it you first have to build the `host-openshell` target on Omnigent Dockerfile from where you have it checked out:
+
+```
+docker build -t omnigent-host-openshell-base:latest --target host-openshell -f deploy/docker/Dockerfile .
+```
+
+
+
+Then build this local image:
+
+```
+docker build -t omnigent-host-openshell:latest -f images/Dockerfile . 
+```
+
+and tag and push it as necessary
+
 ## Deployment
 
 > OpenShell needs to be deployed first, with profiles and providers configured. See [OPENSHELL.md](./docs/OPENSHELL.md).
@@ -38,9 +56,6 @@ The Kustomize deploys:
 
 * `quay.io/aicatalyst/omnigent-host-openshell:latest` (from above) as the sandbox container
   * referenced in `server-confg.yaml`
-* `quay.io/aicatalyst/omnigent-server-openshell:latest` (see below) as the omnigent runtime
-  * referenced in `deployment.yaml`
-
 
 ### Server Configuration
 
@@ -55,15 +70,3 @@ It sets:
 * Optionally an OpenShell `workspace` to create sandboxes in
   * Note the OpenShell `providers` must be in the same `workspace`.
 * The name of the `image` for new sandboxes: `quay.io/aicatalyst/omnigent-host-openshell:latest` in our case.
-
-### Special build of Omnigent
-
-The branch [scOpenshellProviders](https://github.com/aicatalyst-team/omnigent/tree/scOpenshellProviders) contains enhancements to Omnigent to allow it to configure new sandboxes with:
-
-* node selector criteria
-* runtime selection
-* list of providers
-
-This builds `quay.io/aicatalyst/omnigent-server-openshell:latest` and is referenced by the Kustomize above.
-
-> These changes will be pushed upstream as a PR when finished.
